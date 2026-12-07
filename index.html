@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed"><meta name="description" content="Pollen is a softer corner of the internet. Share a little thought, pass it on, and see what grows.">
+  <title>Pollen — a little corner of the internet</title>
+  <link rel="icon" href="pollen-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="pollen.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="rail" aria-label="Main navigation">
+      <a class="wordmark" href="#home" aria-label="Pollen home"><span class="mark">✳</span><span>pollen</span></a>
+      <nav class="nav-links">
+        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span><span>Home</span></button>
+        <button class="nav-item" data-view="discover"><span class="nav-icon">✳</span><span>Discover</span></button>
+        <button class="nav-item" data-view="garden"><span class="nav-icon">❋</span><span>My garden</span></button>
+        <button class="nav-item" data-view="messages"><span class="nav-icon">↗</span><span>Messages</span><span class="nav-count" id="message-count"></span></button>
+      </nav>
+      <div class="rail-bottom"><button class="quiet-nav" id="theme-toggle" aria-label="Switch colour theme">◐ <span>Change the light</span></button><button class="account-chip" id="account-open"><span class="avatar avatar-small" id="rail-avatar">✳</span><span class="account-copy"><b id="rail-name">Guest</b><small id="rail-handle">@guest</small></span><span class="more">···</span></button></div>
+    </aside>
+
+    <main class="main-column">
+      <header class="mobile-top"><a class="wordmark" href="#home"><span class="mark">✳</span><span>pollen</span></a><button id="mobile-profile" class="avatar avatar-small">✳</button></header>
+      <section class="view active" id="view-home">
+        <div class="page-heading"><div><p class="eyebrow">YOUR LITTLE CORNER</p><h1>Good things grow <i>together.</i></h1></div><span class="sun-doodle">✳</span></div>
+        <section class="composer card"><div class="composer-top"><span class="avatar" id="composer-avatar">✳</span><label class="sr-only" for="post-text">Write a thought</label><textarea id="post-text" maxlength="420" placeholder="What’s taking root in your mind?"></textarea></div><div class="composer-bottom"><button class="mood-pick" id="mood-toggle"><span id="mood-emoji">☀</span><span id="mood-label">Add a little feeling</span></button><span class="char-count" id="char-count">0 / 420</span><button class="button button-primary" id="post-button">Plant a thought <span>↗</span></button></div><div class="mood-picker hidden" id="mood-picker" role="group" aria-label="Choose a feeling"><button data-mood="sunny" data-emoji="☀">☀ sunny</button><button data-mood="curious" data-emoji="✳">✳ curious</button><button data-mood="tender" data-emoji="♡">♡ tender</button><button data-mood="low-key" data-emoji="☁">☁ low-key</button><button data-mood="hopeful" data-emoji="🌱">🌱 hopeful</button></div></section>
+        <div class="feed-bar"><div class="feed-tabs"><button class="feed-tab selected" data-filter="all">For you</button><button class="feed-tab" data-filter="following">Following</button><button class="feed-tab" data-filter="relays">In bloom</button></div><span class="connection" id="connection"><i></i> <span>Waking up…</span></span></div>
+        <div class="feed" id="feed" aria-live="polite"></div>
+        <button class="load-more hidden" id="load-more">A few more</button>
+      </section>
+
+      <section class="view" id="view-discover"><div class="page-heading"><div><p class="eyebrow">A CHANGE OF SCENERY</p><h1>Find your <i>people.</i></h1><p class="subheading">Little corners worth wandering into.</p></div><span class="sun-doodle">⌕</span></div><label class="search-box card"><span>⌕</span><input id="search-input" type="search" placeholder="Search people, thoughts and feelings…"></label><div class="section-title"><h2>Growing around here</h2><span class="tiny-label">FRESHLY PICKED</span></div><div class="discover-list" id="discover-list"></div></section>
+
+      <section class="view" id="view-garden"><div id="profile-view"></div></section>
+      <section class="view" id="view-messages"><div class="page-heading"><div><p class="eyebrow">A SOFTER INBOX</p><h1>Small hellos, <i>just for you.</i></h1><p class="subheading">Your letters are saved on this device.</p></div><span class="sun-doodle">↗</span></div><div class="messages-layout card"><div class="conversation-list" id="conversation-list"><div class="section-title"><h2>Your people</h2></div><p class="empty-side">Visit someone’s garden to say hello. Your conversation stays on this browser.</p></div><div class="conversation" id="conversation"><div class="conversation-empty"><span>✉</span><h2>A little one-to-one space.</h2><p>Find someone in Discover and send a note. Messages are saved in this browser only; they don’t sync between devices.</p><button class="button button-quiet" data-go="discover">Meet someone ↗</button></div></div></div></section>
+    </main>
+
+    <aside class="right-column"><section class="welcome-card"><div class="welcome-orb">✳</div><p class="eyebrow">WELCOME TO THE GARDEN</p><h2>Less shouting.<br>More <i>growing.</i></h2><p>Good thoughts travel. Pass one on and watch a little thing become something bigger.</p><button class="button button-ink" id="welcome-join">Make yourself at home <span>↗</span></button></section><section class="relay-card card"><div class="relay-eyebrow"><span>✺</span> THE POLLEN IDEA</div><h3>A thought is just<br>a <i>starting point.</i></h3><p>Pick up someone else’s thought and add your own little piece. Each pass grows a shared story no one could make alone.</p><button class="text-button" data-go="discover">See what’s growing <span>→</span></button><div class="flower-art" aria-hidden="true">✳</div></section><div class="footer-links"><span>Made with a little care <span class="footer-heart">♡</span></span><a href="README.md">About Pollen</a><a href="https://mantledb.sh/" target="_blank" rel="noreferrer">Powered by MantleDB ↗</a></div></aside>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation"><button class="active" data-view="home"><span>⌂</span>Home</button><button data-view="discover"><span>✳</span>Explore</button><button class="mobile-create" data-focus-composer aria-label="Write a thought">＋</button><button data-view="messages"><span>↗</span>Inbox</button><button data-view="garden"><span>❋</span>Garden</button></nav>
+
+  <dialog class="modal" id="profile-modal"><form method="dialog" id="profile-form"><div class="modal-top"><div><p class="eyebrow">PULL UP A CHAIR</p><h2>Make yourself <i>at home.</i></h2></div><button class="close-button" value="cancel" aria-label="Close">×</button></div><p class="modal-intro">No email. No password. Just a name for your corner.</p><label class="form-field"><span>Your username</span><div class="handle-input"><span>@</span><input id="username" required minlength="3" maxlength="18" pattern="[a-zA-Z0-9_]+" autocomplete="username" placeholder="littlefern"></div></label><label class="form-field"><span>Your real name <small>optional</small></span><input id="real-name" maxlength="36" placeholder="What your friends call you"></label><label class="form-field"><span>A line about you <small>optional</small></span><textarea id="bio" maxlength="140" placeholder="A small thing someone might like to know…"></textarea></label><label class="form-field"><span>Profile picture <small>image URL</small></span><input id="avatar-url" type="url" maxlength="240" placeholder="https://…"></label><div class="avatar-colors" aria-label="Choose an avatar colour"><span>Your flower</span><button type="button" class="color-choice chosen" data-color="coral" aria-label="Coral"></button><button type="button" class="color-choice" data-color="lilac" aria-label="Lilac"></button><button type="button" class="color-choice" data-color="mint" aria-label="Mint"></button><button type="button" class="color-choice" data-color="yellow" aria-label="Yellow"></button><button type="button" class="color-choice" data-color="blue" aria-label="Blue"></button></div><p class="modal-hint">Your handle is a nickname, not a protected account. Anyone can use it on another device.</p><button class="button button-primary modal-submit" id="profile-submit" value="default">Come on in <span>↗</span></button></form></dialog>
+
+  <dialog class="modal" id="relay-modal"><form method="dialog" id="relay-form"><div class="modal-top"><div><p class="eyebrow">PICK UP THE THREAD</p><h2>Add to the <i>thought.</i></h2></div><button class="close-button" value="cancel" aria-label="Close">×</button></div><blockquote class="relay-quote" id="relay-source"></blockquote><label class="form-field"><span>Your little piece</span><textarea id="relay-text" maxlength="280" required placeholder="Where would you take this thought?"></textarea></label><p class="modal-hint">Your piece joins the original as a shared relay. Be kind to the thread.</p><button class="button button-primary modal-submit" id="relay-submit" value="default">Pass it on <span>↗</span></button></form></dialog>
+  <dialog class="modal" id="toast-modal"><form method="dialog"><div class="toast-content"><span class="toast-icon" id="toast-icon">✳</span><h2 id="toast-title">A little note</h2><p id="toast-message"></p><button class="button button-primary modal-submit" value="default">Got it</button></div></form></dialog>
+  <script src="pollen.js" defer></script>
+</body>
+</html>
